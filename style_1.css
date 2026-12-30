@@ -1,0 +1,13 @@
+:root{--bg:#fbf7ee;--card:#fff;--ink:#1f2a24;--mute:#5d6b62;--accent:#0f6b4f;--line:#e4dccb}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:640px;margin:auto;padding:24px 16px 64px}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:2em;font-size:1.25rem}
+a{color:var(--accent)}p.mute,small{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;margin:12px 8px 0 0;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+dt{color:var(--mute);font-size:.85rem}dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+[hidden]{display:none!important}
+@media print{.btn,nav{display:none}}

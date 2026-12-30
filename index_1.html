@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pakki Parchi: kaam ki likhi hui baat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<h1>Baat pakki, parchi pakki.</h1>
+<p>Darzi, painter, mistri, halwai, tent wala: kaam, daam, advance aur delivery date ek parchi mein likhiye aur WhatsApp par bhejiye. Na app, na login.</p>
+<a class="btn" href="app.html">Free parchi banaye</a>
+<h2>Kaise chalta hai</h2>
+<div class="card">1. Kaam aur paisa likhiye.</div>
+<div class="card">2. Link WhatsApp par bhejiye.</div>
+<div class="card">3. Saamne wala padh kar "Haan" reply kare. Dono ke paas record rahega.</div>
+<h2>Dukaan ke liye</h2>
+<div class="card">
+<p><b>Aapki dukaan ka apna parchi page</b>: naam aur UPI pehle se bhara hua, aur counter ke liye QR.</p>
+<p><b>₹<span id="price"></span> / saal</b></p>
+<a class="btn" id="buy" hidden>WhatsApp par order karein</a>
+</div>
+<p class="mute"><small>Parchi ek record hai, kanooni contract ya payment ki guarantee nahi. Data link ke andar rehta hai; hum use save nahi karte.</small></p>
+</main>
+<script src="config.js"></script>
+<script>
+price.textContent=CONFIG.price;
+if(CONFIG.whatsapp){buy.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Mujhe apni dukaan ka parchi page chahiye");buy.hidden=false}
+</script>
+</body></html>

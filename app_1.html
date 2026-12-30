@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parchi banaye</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<nav><a href="index.html">← Pakki Parchi</a></nav>
+<form id="f">
+<h1>Nayi parchi</h1>
+<label for="shop">Dukaan / karigar ka naam</label><input id="shop" required maxlength="60">
+<label for="cust">Grahak ka naam</label><input id="cust" required maxlength="60">
+<label for="work">Kaam</label><textarea id="work" rows="3" required maxlength="400"></textarea>
+<label for="total">Kul daam (₹)</label><input id="total" type="number" min="1" required>
+<label for="adv">Advance mila (₹)</label><input id="adv" type="number" min="0" value="0" required>
+<label for="due">Kab tak dena hai</label><input id="due" type="date" required>
+<label for="upi">UPI ID (optional)</label><input id="upi" maxlength="60">
+<button class="btn">Parchi banaye</button>
+</form>
+<section id="v" hidden>
+<h1>Pakki Parchi</h1>
+<div class="card"><dl id="dl"></dl></div>
+<a class="btn" id="wa">WhatsApp par bhejein</a>
+<a class="btn" id="pay" hidden>Baaki UPI se dein</a>
+<button class="btn" onclick="print()">Print / PDF</button>
+<p><small>Paisa bhejne se pehle UPI ID dukaandaar se confirm karein. Parchi code badal jaye to samjhiye parchi badli gayi hai.</small></p>
+<a href="app.html" onclick="setTimeout(()=>location.reload())">Nayi parchi</a>
+</section>
+</main>
+<script>
+const K=["shop","cust","work","total","adv","due","upi"];
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+["shop","upi"].forEach(k=>$(k).value=q.get(k)||"");
+function code(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase()}
+function show(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  if(!p.get("shop"))return;
+  const total=+p.get("total")||0, adv=+p.get("adv")||0, due=total-adv, c=code(p.toString());
+  const rows=[["Dukaan",p.get("shop")],["Grahak",p.get("cust")],["Kaam",p.get("work")],["Kul daam","₹"+total],["Advance","₹"+adv],["Baaki","₹"+due],["Delivery",p.get("due")],["UPI ID",p.get("upi")||"-"],["Parchi code",c]];
+  $("dl").replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement("dt"),d=document.createElement("dd");t.textContent=a;d.textContent=b;return[t,d]}));
+  $("wa").href="https://wa.me/?text="+encodeURIComponent("Pakki Parchi "+c+"\nSahi hai to \"Haan "+c+"\" likhiye.\n"+location.href);
+  const upi=p.get("upi");
+  $("pay").hidden=!(upi&&due>0);
+  if(upi)$("pay").href="upi://pay?"+new URLSearchParams({pa:upi,pn:p.get("shop"),am:due,cu:"INR",tn:"Parchi "+c}).toString().replace(/\+/g,"%20");
+  $("f").hidden=true;$("v").hidden=false;
+}
+$("f").onsubmit=e=>{e.preventDefault();
+  if(+$("adv").value>+$("total").value){alert("Advance kul daam se zyada nahi ho sakta");return}
+  location.hash=new URLSearchParams(K.map(k=>[k,$(k).value.trim()])).toString()};
+onhashchange=show;show();
+</script>
+</body></html>
